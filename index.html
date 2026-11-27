@@ -133,6 +133,9 @@ p{margin:0}
 .divider .svgbox{height:min(62vh,40rem)}
 .divider .txt .lead{color:var(--body)}
 
+.slide.alone{--bg:#FFFFFF;display:flex;align-items:center;justify-content:center}
+.slide.alone .svgbox{width:min(40vw,56vh);height:min(40vw,56vh)}
+
 /* simbologia */
 .sym{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--gutter);min-height:0}
 @media (max-width:860px){.sym{grid-template-columns:1fr}}
@@ -343,6 +346,10 @@ p{margin:0}
   </div>
 </section>
 
+<section class="slide alone" id="p1solo" aria-label="Proposta 1, il simbolo">
+  <div class="svgbox" id="p1Solo" role="img" aria-label="Simbolo della proposta 1"></div>
+</section>
+
 <section class="slide" id="p1sym" aria-label="Proposta 1, simbologia">
   <div class="inner head">
     <div class="eyebrow"><span class="n">P1 · 01</span>Simbologia</div>
@@ -425,6 +432,10 @@ p{margin:0}
       <p class="lead">Simbologia, marchio, colori, carattere e il marchio in uso.</p>
     </div>
   </div>
+</section>
+
+<section class="slide alone" id="p2solo" aria-label="Proposta 2, il simbolo">
+  <div class="svgbox" id="p2Solo" role="img" aria-label="Simbolo della proposta 2"></div>
 </section>
 
 <section class="slide" id="p2sym" aria-label="Proposta 2, simbologia">
@@ -683,6 +694,14 @@ const me={enter(){const w=document.querySelectorAll('#metodo .statement .w>span'
 function divi(v){return {enter(){const sl=document.getElementById(v);const tl=gsap.timeline();
   tl.fromTo(sl.querySelectorAll('.txt .eyebrow,.txt .lead'),{opacity:0,y:20},{opacity:1,y:0,duration:1,stagger:.25,ease:'expo.out'},.5);return tl;}};}
 
+/* ---------- Simbolo da solo su bianco ---------- */
+function solo(v){return {enter(){
+  const box=document.getElementById(v+'Solo');
+  const W=v==='p1'?281.23:345.72;
+  const s=svgRoot(box,`-8 -8 ${W+16} 297.23`);
+  const S=Sym(s,v,v==='p1'?{ring:BLU,pill:G1}:{sym:G2});
+  const tl=gsap.timeline();drawSymbol(s,S,v,tl,.4,1.25);return tl;}};}
+
 /* ---------- Simbologia ---------- */
 const STEPS={
   p1:[['Specchietto odontoiatrico',['Richiamo al settore']],
@@ -850,7 +869,7 @@ const vs={enter(){const tl=gsap.timeline();document.querySelectorAll('[data-vs]'
 
 /* ---------- Navigazione ---------- */
 const slides=[...document.querySelectorAll('.slide')];
-const hooks={oggi:og,metodo:me,parole:kw,p1:divi('p1'),p2:divi('p2'),p1sym:symbology('p1'),p2sym:symbology('p2'),
+const hooks={oggi:og,metodo:me,parole:kw,p1:divi('p1'),p2:divi('p2'),p1solo:solo('p1'),p2solo:solo('p2'),p1sym:symbology('p1'),p2sym:symbology('p2'),
   p1logo:lockSlide('p1'),p2logo:lockSlide('p2'),p1col:colorSlide('p1'),p2col:colorSlide('p2'),p1font:fontSlide('p1'),p2font:fontSlide('p2'),confronto:vs};
 slides.filter(s=>s.classList.contains('shot')).forEach(s=>hooks[s.id]=shot(s));
 const progress=document.getElementById('progress');

@@ -629,15 +629,23 @@ function drawP2(svg,S,tl,at,speed){
   el('path',{d:`M-200 -200 H800 V600 H-200 Z M${C} 103.6 V123.4 H600 V103.6 Z`,'clip-rule':'evenodd'},cp);
   const g=el('g',{fill:'none',stroke:col,'stroke-width':T,'stroke-linecap':'round'},svg);
   const [ax,ay]=pt(R,-90),[a1x,a1y]=pt(R,0),[b1x,b1y]=pt(R,30);
-  const parts=[
-    {e:el('path',{d:`M322.4 146.7 H${C} A61.7 61.7 0 0 1 ${C} 23.3`},g),at:0,dur:1.15},
-    {e:el('path',{d:`M${ax} ${ay} A${R} ${R} 0 0 1 ${a1x} ${a1y}`,'clip-path':`url(#${cid})`},g),at:1.1,dur:.55},
-    {e:el('path',{d:`M${ax} ${ay} A${R} ${R} 0 1 0 ${b1x} ${b1y}`,'clip-path':`url(#${cid})`},g),at:1.1,dur:1.15}];
-  parts.forEach(p=>{p.e.setAttribute('pathLength',1);p.e.setAttribute('stroke-dasharray','1 1');p.e.setAttribute('stroke-dashoffset',1);p.e.setAttribute('opacity',0);});
+  // lunghezze reali dei tratti (unità del simbolo): barra+uncino, arco verso l'apertura, arco verso la barra
+  const L1=181.8+Math.PI*61.7, L2=R*Math.PI/2, L3=R*Math.PI*240/180;
+  const hook=el('path',{d:`M322.4 146.7 H${C} A61.7 61.7 0 0 1 ${C} 23.3`},g);
+  const arcA=el('path',{d:`M${ax} ${ay} A${R} ${R} 0 0 1 ${a1x} ${a1y}`,'clip-path':`url(#${cid})`},g);
+  const arcB=el('path',{d:`M${ax} ${ay} A${R} ${R} 0 1 0 ${b1x} ${b1y}`,'clip-path':`url(#${cid})`},g);
+  [hook,arcA,arcB].forEach(e=>{e.setAttribute('pathLength',1);e.setAttribute('stroke-dasharray','1 1');e.setAttribute('stroke-dashoffset',1);e.setAttribute('opacity',0);});
   gsap.set(S.g,{opacity:0});
-  parts.forEach(p=>{tl.set(p.e,{attr:{opacity:1}},at+p.at*speed);tl.to(p.e,{attr:{'stroke-dashoffset':0},duration:p.dur*speed,ease:'power2.inOut'},at+p.at*speed);});
-  const end=at+Math.max(...parts.map(p=>p.at+p.dur))*speed;
-  tl.set(S.g,{opacity:1},end).set(g,{opacity:0},end+.02);
+  // un solo avanzamento a velocità costante lungo tutta la linea: nessuna pausa ai raccordi
+  const D=L1+L3, dur=2.3*speed, p={d:0};
+  const f=(x,l)=>Math.max(0,Math.min(1,x/l));
+  const upd=()=>{const fh=f(p.d,L1),fa=f(p.d-L1,L2),fb=f(p.d-L1,L3);
+    hook.setAttribute('opacity',fh>0?1:0);hook.setAttribute('stroke-dashoffset',1-fh);
+    arcA.setAttribute('opacity',fa>0?1:0);arcA.setAttribute('stroke-dashoffset',1-fa);
+    arcB.setAttribute('opacity',fb>0?1:0);arcB.setAttribute('stroke-dashoffset',1-fb);};
+  tl.to(p,{d:D,duration:dur,ease:'power1.inOut',onUpdate:upd},at);
+  const end=at+dur;
+  tl.to(S.g,{opacity:1,duration:.25,ease:'none'},end).to(g,{opacity:0,duration:.25,ease:'none'},end+.05);
   return end;
 }
 function revealLockup(L,tl,at=0){

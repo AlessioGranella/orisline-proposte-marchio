@@ -596,16 +596,37 @@ const LINES={
     {d:(()=>{const [x0,y0]=pt(117.3,-90),[x1,y1]=pt(117.3,14.5);return `M${x0} ${y0} A117.3 117.3 0 1 0 ${x1} ${y1}`;})(),w:47.4,at:1.1,dur:1.1,cap:'butt'}]
 };
 function drawSymbol(svg,S,v,tl,at=0,speed=1){
+  if(v==='p2')return drawP2(svg,S,tl,at,speed);
   const id='lm'+(uid++);
   const defs=svg.querySelector('defs')||el('defs',{},svg);
   const m=el('mask',{id,maskUnits:'userSpaceOnUse',x:-500,y:-500,width:2500,height:1500},defs);
   const strokes=LINES[v].map(L=>({L,e:el('path',{d:L.d,fill:'none',stroke:'#fff','stroke-width':L.w,'stroke-linecap':L.cap||'round','stroke-linejoin':'round',pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1},m)}));
-  const full=el('rect',{x:-500,y:-500,width:2500,height:1500,fill:'#fff',opacity:0},m); // garantisce la forma intera alla fine
+  const full=el('rect',{x:-500,y:-500,width:2500,height:1500,fill:'#fff',opacity:0},m);
   S.g.setAttribute('mask',`url(#${id})`);
-  strokes.forEach(({L,e},i)=>{
-    tl.to(e,{attr:{'stroke-dashoffset':0},duration:L.dur*speed,ease:'power2.inOut'},at+(L.at+.08)*speed);});
+  strokes.forEach(({L,e})=>tl.to(e,{attr:{'stroke-dashoffset':0},duration:L.dur*speed,ease:'power2.inOut'},at+L.at*speed));
   const end=at+Math.max(...LINES[v].map(L=>L.at+L.dur))*speed;
   tl.to(full,{opacity:1,duration:.3},end);
+  return end;
+}
+/* Proposta 2: il simbolo È l'unione di tre tratti (spessore 46,6):
+   barra + uncino (semicerchio r 61,7 centrato in C,85), anello r 117,3 tagliato in orizzontale sopra la barra.
+   Si disegnano i tratti veri, a tinta piena; alla fine si passa al tracciato originale, identico. */
+function drawP2(svg,S,tl,at,speed){
+  const T=46.6,R=117.3,col=S.sym.getAttribute('fill');
+  const defs=svg.querySelector('defs')||el('defs',{},svg);
+  const cid='rc'+(uid++);const cp=el('clipPath',{id:cid},defs);
+  el('path',{d:`M-200 -200 H800 V600 H-200 Z M${C} 103.6 V123.4 H600 V103.6 Z`,'clip-rule':'evenodd'},cp);
+  const g=el('g',{fill:'none',stroke:col,'stroke-width':T,'stroke-linecap':'round'},svg);
+  const [ax,ay]=pt(R,-90),[a1x,a1y]=pt(R,0),[b1x,b1y]=pt(R,30);
+  const parts=[
+    {e:el('path',{d:`M322.4 146.7 H${C} A61.7 61.7 0 0 1 ${C} 23.3`},g),at:0,dur:1.15},
+    {e:el('path',{d:`M${ax} ${ay} A${R} ${R} 0 0 1 ${a1x} ${a1y}`,'clip-path':`url(#${cid})`},g),at:1.1,dur:.55},
+    {e:el('path',{d:`M${ax} ${ay} A${R} ${R} 0 1 0 ${b1x} ${b1y}`,'clip-path':`url(#${cid})`},g),at:1.1,dur:1.15}];
+  parts.forEach(p=>{p.e.setAttribute('pathLength',1);p.e.setAttribute('stroke-dasharray','1 1');p.e.setAttribute('stroke-dashoffset',1);p.e.setAttribute('opacity',0);});
+  gsap.set(S.g,{opacity:0});
+  parts.forEach(p=>{tl.set(p.e,{attr:{opacity:1}},at+p.at*speed);tl.to(p.e,{attr:{'stroke-dashoffset':0},duration:p.dur*speed,ease:'power2.inOut'},at+p.at*speed);});
+  const end=at+Math.max(...parts.map(p=>p.at+p.dur))*speed;
+  tl.set(S.g,{opacity:1},end).set(g,{opacity:0},end+.02);
   return end;
 }
 function revealLockup(L,tl,at=0){

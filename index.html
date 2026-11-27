@@ -207,6 +207,19 @@ p{margin:0}
 .shot .cap p{color:rgba(255,255,255,.82);font-size:1rem}
 .shot .idx{position:absolute;z-index:2;right:max(var(--gutter),env(safe-area-inset-right,0px));bottom:calc(clamp(4.5rem,9vh,6rem) + env(safe-area-inset-bottom,0px));color:#fff;font-size:.72rem;font-weight:500;letter-spacing:.15em;font-variant-numeric:tabular-nums;opacity:.8}
 
+/* sito */
+.site{background:#0B1622;padding:0;display:block}
+.site .win{position:absolute;left:58%;top:52%;transform:translate(-50%,-50%);width:min(64vw,108vh);aspect-ratio:16/10.4;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 50px 120px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.site .bar{height:5.2%;background:#F1F3F6;display:flex;align-items:center;gap:8px;padding:0 1.4%;border-bottom:1px solid #E2E6EC}
+.site .bar i{width:11px;height:11px;border-radius:50%;background:#D8DCE2}
+.site .bar span{margin-left:auto;margin-right:auto;width:36%;height:58%;border-radius:8px;background:#fff;font-family:'Prompt',sans-serif;font-size:.72rem;color:#7A8594;display:flex;align-items:center;justify-content:center}
+.site .vp{position:absolute;left:0;right:0;top:5.2%;bottom:0;overflow:hidden}
+.site .vp img{width:100%;display:block;will-change:transform}
+.site .cap{position:absolute;z-index:2;left:max(var(--gutter),env(safe-area-inset-left,0px));bottom:calc(clamp(4.5rem,9vh,6rem) + env(safe-area-inset-bottom,0px));color:#fff;max-width:22ch}
+.site .cap .eyebrow{color:var(--ol-g2);padding-bottom:.3em}
+.site .cap h2{color:#fff}
+.site .glow{position:absolute;inset:0;background:radial-gradient(60vw 50vh at 50% 60%,rgba(47,107,255,.25),transparent 70%)}
+
 /* confronto */
 .versus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);min-height:0}
 .versus .cell{background:var(--ag-white);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(1rem,3vh,2rem);gap:1rem;min-height:0}
@@ -411,9 +424,9 @@ p{margin:0}
   <div class="cap"><span class="eyebrow">Proposta 1 · Il marchio in uso</span><h2>Il gestionale</h2><p>Il marchio dentro l'interfaccia, ogni giorno in studio.</p></div>
   <span class="idx">03 / 05</span>
 </section>
-<section class="slide shot" id="p1-stand-lounge" data-hud="color" aria-label="Proposta 1, Stand in fiera">
-  <div class="ph" data-src="assets/mockup/p1-stand-lounge.webp" role="img" aria-label="Stand in fiera"></div>
-  <div class="cap"><span class="eyebrow">Proposta 1 · Il marchio in uso</span><h2>Stand in fiera</h2><p>Il marchio sulla parete di fondo, il simbolo sul banco di accoglienza.</p></div>
+<section class="slide shot" id="p1-stand-imm" data-hud="color" aria-label="Proposta 1, Stand in fiera">
+  <div class="ph" data-src="assets/mockup/p1-stand-imm.webp" role="img" aria-label="Stand in fiera"></div>
+  <div class="cap"><span class="eyebrow">Proposta 1 · Il marchio in uso</span><h2>Stand in fiera</h2><p>Uno spazio immersivo: il marchio al centro della parete luminosa.</p></div>
   <span class="idx">04 / 05</span>
 </section>
 <section class="slide shot" id="p1-biglietti" data-hud="color" aria-label="Proposta 1, Biglietti da visita">
@@ -422,6 +435,11 @@ p{margin:0}
   <span class="idx">05 / 05</span>
 </section>
 
+<section class="slide site" id="p1sito" data-hud="color" aria-label="Proposta 1, il sito">
+  <div class="glow"></div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>orisline.it</span></div><div class="vp"><img src="assets/mockup/p1-sito.webp" alt="Home del sito"></div></div>
+  <div class="cap"><span class="eyebrow">Proposta 1 · Il marchio in uso</span><h2>Il sito</h2></div>
+</section>
 
 <!-- ============ PROPOSTA 2 ============ -->
 <section class="slide navy" id="p2" data-hud="navy" aria-label="Proposta 2">
@@ -484,9 +502,9 @@ p{margin:0}
   <div class="inner font-s" data-font="p2"></div>
 </section>
 
-<section class="slide shot" id="p2-stand-chiaro" data-hud="color" aria-label="Proposta 2, Stand in fiera">
-  <div class="ph" data-src="assets/mockup/p2-stand-chiaro.webp" role="img" aria-label="Stand in fiera"></div>
-  <div class="cap"><span class="eyebrow">Proposta 2 · Il marchio in uso</span><h2>Stand in fiera</h2><p>Il marchio in testata, il simbolo sul banco di accoglienza.</p></div>
+<section class="slide shot" id="p2-stand-imm" data-hud="color" aria-label="Proposta 2, Stand in fiera">
+  <div class="ph" data-src="assets/mockup/p2-stand-imm.webp" role="img" aria-label="Stand in fiera"></div>
+  <div class="cap"><span class="eyebrow">Proposta 2 · Il marchio in uso</span><h2>Stand in fiera</h2><p>L'anello di luce richiama il cerchio del simbolo.</p></div>
   <span class="idx">01 / 04</span>
 </section>
 <section class="slide shot" id="p2-2-camice" data-hud="color" aria-label="Proposta 2, Divisa clinica">
@@ -505,6 +523,11 @@ p{margin:0}
   <span class="idx">04 / 04</span>
 </section>
 
+<section class="slide site" id="p2sito" data-hud="color" aria-label="Proposta 2, il sito">
+  <div class="glow"></div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><span>orisline.it</span></div><div class="vp"><img src="assets/mockup/p2-sito.webp" alt="Home del sito"></div></div>
+  <div class="cap"><span class="eyebrow">Proposta 2 · Il marchio in uso</span><h2>Il sito</h2></div>
+</section>
 
 <!-- Confronto -->
 <section class="slide" id="confronto" aria-label="Le due proposte a confronto">
@@ -864,6 +887,14 @@ function shot(sl){return {enter(){const ph=sl.querySelector('.ph');const tl=gsap
   if(!RM)tl.fromTo(ph,{scale:1.12},{scale:1.02,duration:7,ease:'power2.out'},0);
   tl.fromTo(sl.querySelectorAll('.cap>*'),{y:30,opacity:0},{y:0,opacity:1,duration:1,stagger:.1,ease:'expo.out'},.4);return tl;}};}
 
+/* ---------- Sito: la home scorre da sola ---------- */
+function site(sl){let tw=null;return {enter(){const img=sl.querySelector('.vp img'),vp=sl.querySelector('.vp');const tl=gsap.timeline();
+  tl.fromTo(sl.querySelector('.win'),{yPercent:-42,opacity:0,scale:.94},{yPercent:-50,opacity:1,scale:1,duration:1.2,ease:'expo.out'},.2);
+  const go=()=>{const d=img.offsetHeight-vp.offsetHeight;if(d<=0)return;
+    tw=gsap.timeline({repeat:-1,repeatDelay:.6,delay:.8});
+    tw.fromTo(img,{y:0},{y:-d,duration:d/90,ease:'sine.inOut'}).to(img,{y:0,duration:2.2,ease:'power2.inOut'},'+=1.2');};
+  img.complete?go():img.onload=go;return tl;},leave(){tw&&tw.kill();}};}
+
 /* ---------- Confronto ---------- */
 const vs={enter(){const tl=gsap.timeline();document.querySelectorAll('[data-vs]').forEach((b,i)=>{const L=Lockup(b,b.dataset.vs,'colori',10);revealLockup(L,tl,.3+i*.35);});return tl;}};
 
@@ -872,6 +903,7 @@ const slides=[...document.querySelectorAll('.slide')];
 const hooks={oggi:og,metodo:me,parole:kw,p1:divi('p1'),p2:divi('p2'),p1solo:solo('p1'),p2solo:solo('p2'),p1sym:symbology('p1'),p2sym:symbology('p2'),
   p1logo:lockSlide('p1'),p2logo:lockSlide('p2'),p1col:colorSlide('p1'),p2col:colorSlide('p2'),p1font:fontSlide('p1'),p2font:fontSlide('p2'),confronto:vs};
 slides.filter(s=>s.classList.contains('shot')).forEach(s=>hooks[s.id]=shot(s));
+slides.filter(s=>s.classList.contains('site')).forEach(s=>hooks[s.id]=site(s));
 const progress=document.getElementById('progress');
 slides.forEach((sl,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Vai alla diapositiva '+(i+1));b.onclick=()=>go(i);progress.appendChild(b);});
 document.querySelectorAll('.split').forEach(h=>{

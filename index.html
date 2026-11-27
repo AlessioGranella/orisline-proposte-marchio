@@ -602,14 +602,10 @@ function drawSymbol(svg,S,v,tl,at=0,speed=1){
   const strokes=LINES[v].map(L=>({L,e:el('path',{d:L.d,fill:'none',stroke:'#fff','stroke-width':L.w,'stroke-linecap':'round','stroke-linejoin':'round',pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1},m)}));
   const full=el('rect',{x:-500,y:-500,width:2500,height:1500,fill:'#fff',opacity:0},m); // garantisce la forma intera alla fine
   S.g.setAttribute('mask',`url(#${id})`);
-  // traccia sottile che anticipa la linea
-  const pen=el('g',{fill:'none',stroke:v==='p1'?BLU:G2,'stroke-width':2,'stroke-linecap':'round',opacity:.55},svg);
-  const pens=LINES[v].map(L=>el('path',{d:L.d,pathLength:1,'stroke-dasharray':'1 1','stroke-dashoffset':1},pen));
   strokes.forEach(({L,e},i)=>{
-    tl.to(pens[i],{attr:{'stroke-dashoffset':0},duration:L.dur*speed*.8,ease:'power2.inOut'},at+L.at*speed);
     tl.to(e,{attr:{'stroke-dashoffset':0},duration:L.dur*speed,ease:'power2.inOut'},at+(L.at+.08)*speed);});
   const end=at+Math.max(...LINES[v].map(L=>L.at+L.dur))*speed;
-  tl.to(full,{opacity:1,duration:.3},end).to(pen,{opacity:0,duration:.5},end-.1);
+  tl.to(full,{opacity:1,duration:.3},end);
   return end;
 }
 function revealLockup(L,tl,at=0){

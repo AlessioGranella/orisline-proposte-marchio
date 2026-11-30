@@ -208,6 +208,13 @@ p{margin:0}
 .shot .idx{position:absolute;z-index:2;right:max(var(--gutter),env(safe-area-inset-right,0px));bottom:calc(clamp(4.5rem,9vh,6rem) + env(safe-area-inset-bottom,0px));color:#fff;font-size:.72rem;font-weight:500;letter-spacing:.15em;font-variant-numeric:tabular-nums;opacity:.8}
 
 /* sito */
+.shot .lapph{overflow:hidden}
+.lapph .stage{position:absolute;left:0;top:0;width:5504px;height:3072px;transform-origin:0 0}
+.lapph .stage .bg{position:absolute;inset:0;width:100%;height:100%}
+.lapph .scr{position:absolute;left:0;top:0;width:1440px;height:900px;overflow:hidden;transform-origin:0 0;background:#fff}
+.lapph .scr img{width:1440px;display:block;will-change:transform}
+.lapph .scr::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.07),rgba(255,255,255,0) 40%),radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(5,15,25,.07));pointer-events:none}
+.lapph .notch{position:absolute;pointer-events:none}
 .site{background:#0B1622;padding:0;display:block}
 .site .win{position:absolute;left:58%;top:52%;transform:translate(-50%,-50%);width:min(64vw,108vh);aspect-ratio:16/10.4;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 50px 120px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
 .site .bar{height:5.2%;background:#F1F3F6;display:flex;align-items:center;gap:8px;padding:0 1.4%;border-bottom:1px solid #E2E6EC}
@@ -349,7 +356,7 @@ p{margin:0}
 </section>
 
 <!-- ============ PROPOSTA 1 ============ -->
-<section class="slide navy" id="p1" data-hud="navy" aria-label="Proposta 1">
+<section class="slide navy" id="p2" data-hud="navy" aria-label="Proposta 1">
   <div class="inner divider">
     <div class="txt">
       <div class="eyebrow">OrisLine · Proposte di marchio</div>
@@ -359,106 +366,13 @@ p{margin:0}
   </div>
 </section>
 
-<section class="slide alone" id="p1solo" aria-label="Proposta 1, il simbolo">
-  <div class="svgbox" id="p1Solo" role="img" aria-label="Simbolo della proposta 1"></div>
+<section class="slide alone" id="p2solo" aria-label="Proposta 1, il simbolo">
+  <div class="svgbox" id="p2Solo" role="img" aria-label="Simbolo della proposta 1"></div>
 </section>
 
-<section class="slide" id="p1sym" aria-label="Proposta 1, simbologia">
+<section class="slide" id="p2sym" aria-label="Proposta 1, simbologia">
   <div class="inner head">
     <div class="eyebrow"><span class="n">P1 · 01</span>Simbologia</div>
-    <h2 class="split">Tre forme, un solo <em>segno</em></h2>
-  </div>
-  <div class="inner sym">
-    <div class="side">
-      <ol class="steps" id="p1Steps"></ol>
-      <div class="player"><button class="btn" type="button" id="p1Play" aria-pressed="true">Pausa</button></div>
-    </div>
-    <div class="board"><div class="svgbox" id="p1Stage"></div><div class="cap"><span id="p1Cap">Specchietto odontoiatrico</span><span>Proposta 1</span></div></div>
-  </div>
-</section>
-
-<section class="slide" id="p1logo" aria-label="Proposta 1, il marchio">
-  <div class="inner head">
-    <div class="eyebrow"><span class="n">P1 · 02</span>Il marchio</div>
-    <h2 class="split">Il marchio <em>intero</em></h2>
-  </div>
-  <div class="inner lock" data-lock="p1">
-    <div class="canvas"><div class="svgbox"></div></div>
-    <div class="bar">
-      <div class="seg" role="group" aria-label="Versione">
-        <button class="btn" data-v="colori" aria-pressed="true">Colori</button><button class="btn" data-v="negativo">Negativo</button><button class="btn" data-v="mono">Monocromo</button><button class="btn" data-v="prop">Proporzioni</button>
-      </div>
-      <span class="small" data-note>Spazio tra simbolo e nome: un terzo del simbolo.</span>
-    </div>
-  </div>
-</section>
-
-<section class="slide" id="p1col" aria-label="Proposta 1, colori">
-  <div class="inner head">
-    <div class="eyebrow"><span class="n">P1 · 03</span>Colori</div>
-    <h2 class="split">Il blu guida, il giallo <em>accende</em></h2>
-  </div>
-  <div class="inner colors" data-colors="p1"></div>
-</section>
-
-<section class="slide" id="p1font" aria-label="Proposta 1, carattere">
-  <div class="inner head">
-    <div class="eyebrow"><span class="n">P1 · 04</span>Carattere</div>
-    <h2 class="split"><span style="font-family:'Prompt',sans-serif;font-weight:600;letter-spacing:-.02em">Prompt</span></h2>
-  </div>
-  <div class="inner font-s" data-font="p1"></div>
-</section>
-
-<section class="slide shot" id="p1-1-reception" data-hud="color" aria-label="Proposta 1, Reception della sede">
-  <div class="ph" data-src="assets/mockup/p1-1-reception.webp" role="img" aria-label="Reception della sede"></div>
-  <div class="cap"><span class="eyebrow">Proposta 1 · Il marchio in uso</span><h2>Reception della sede</h2><p>Il simbolo in acrilico, a parete.</p></div>
-  <span class="idx">01 / 06</span>
-</section>
-<section class="slide shot" id="p1-2-polo" data-hud="color" aria-label="Proposta 1, Polo del team">
-  <div class="ph" data-src="assets/mockup/p1-2-polo.webp" role="img" aria-label="Polo del team"></div>
-  <div class="cap"><span class="eyebrow">Proposta 1 · Il marchio in uso</span><h2>Polo del team</h2><p>Ricamato sul petto: il simbolo regge da solo.</p></div>
-  <span class="idx">02 / 06</span>
-</section>
-<section class="slide shot" id="p1-3-tablet" data-hud="color" aria-label="Proposta 1, Il gestionale">
-  <div class="ph" data-src="assets/mockup/p1-3-tablet.webp" role="img" aria-label="Il gestionale"></div>
-  <div class="cap"><span class="eyebrow">Proposta 1 · Il marchio in uso</span><h2>Il gestionale</h2><p>Il marchio dentro l'interfaccia, ogni giorno in studio.</p></div>
-  <span class="idx">03 / 06</span>
-</section>
-<section class="slide shot" id="p1-stand-imm" data-hud="color" aria-label="Proposta 1, Stand in fiera">
-  <div class="ph" data-src="assets/mockup/p1-stand-imm.webp" role="img" aria-label="Stand in fiera"></div>
-  <div class="cap"><span class="eyebrow">Proposta 1 · Il marchio in uso</span><h2>Stand in fiera</h2><p>Uno spazio immersivo: il marchio al centro della parete luminosa.</p></div>
-  <span class="idx">04 / 06</span>
-</section>
-<section class="slide shot" id="p1-biglietti" data-hud="color" aria-label="Proposta 1, Biglietti da visita">
-  <div class="ph" data-src="assets/mockup/p1-biglietti.webp" role="img" aria-label="Biglietti da visita"></div>
-  <div class="cap"><span class="eyebrow">Proposta 1 · Il marchio in uso</span><h2>Biglietti da visita</h2><p>Plastificatura soft touch, marchio in vernice lucida.</p></div>
-  <span class="idx">05 / 06</span>
-</section>
-<section class="slide shot" id="p1-laptop" data-hud="color" aria-label="Proposta 1, Il sito">
-  <div class="ph" data-src="assets/mockup/p1-laptop.webp" role="img" aria-label="Il sito"></div>
-  <div class="cap"><span class="eyebrow">Proposta 1 · Il marchio in uso</span><h2>Il sito</h2><p>La home page del nuovo sito.</p></div>
-  <span class="idx">06 / 06</span>
-</section>
-
-
-<!-- ============ PROPOSTA 2 ============ -->
-<section class="slide navy" id="p2" data-hud="navy" aria-label="Proposta 2">
-  <div class="inner divider">
-    <div class="txt">
-      <div class="eyebrow">OrisLine · Proposte di marchio</div>
-      <h1 class="split">Proposta <em>2</em></h1>
-      <p class="lead">Simbologia, marchio, colori, carattere e il marchio in uso.</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide alone" id="p2solo" aria-label="Proposta 2, il simbolo">
-  <div class="svgbox" id="p2Solo" role="img" aria-label="Simbolo della proposta 2"></div>
-</section>
-
-<section class="slide" id="p2sym" aria-label="Proposta 2, simbologia">
-  <div class="inner head">
-    <div class="eyebrow"><span class="n">P2 · 01</span>Simbologia</div>
     <h2 class="split">Tre forme, un solo <em>segno</em></h2>
   </div>
   <div class="inner sym">
@@ -466,13 +380,13 @@ p{margin:0}
       <ol class="steps" id="p2Steps"></ol>
       <div class="player"><button class="btn" type="button" id="p2Play" aria-pressed="true">Pausa</button></div>
     </div>
-    <div class="board"><div class="svgbox" id="p2Stage"></div><div class="cap"><span id="p2Cap">Scaler Langer</span><span>Proposta 2</span></div></div>
+    <div class="board"><div class="svgbox" id="p2Stage"></div><div class="cap"><span id="p2Cap">Scaler Langer</span><span>Proposta 1</span></div></div>
   </div>
 </section>
 
-<section class="slide" id="p2logo" aria-label="Proposta 2, il marchio">
+<section class="slide" id="p2logo" aria-label="Proposta 1, il marchio">
   <div class="inner head">
-    <div class="eyebrow"><span class="n">P2 · 02</span>Il marchio</div>
+    <div class="eyebrow"><span class="n">P1 · 02</span>Il marchio</div>
     <h2 class="split">Il marchio <em>intero</em></h2>
   </div>
   <div class="inner lock" data-lock="p2">
@@ -486,46 +400,139 @@ p{margin:0}
   </div>
 </section>
 
-<section class="slide" id="p2col" aria-label="Proposta 2, colori">
+<section class="slide" id="p2col" aria-label="Proposta 1, colori">
   <div class="inner head">
-    <div class="eyebrow"><span class="n">P2 · 03</span>Colori</div>
+    <div class="eyebrow"><span class="n">P1 · 03</span>Colori</div>
     <h2 class="split">Il giallo firma, il blu <em>sostiene</em></h2>
   </div>
   <div class="inner colors" data-colors="p2"></div>
 </section>
 
-<section class="slide" id="p2font" aria-label="Proposta 2, carattere">
+<section class="slide" id="p2font" aria-label="Proposta 1, carattere">
   <div class="inner head">
-    <div class="eyebrow"><span class="n">P2 · 04</span>Carattere</div>
+    <div class="eyebrow"><span class="n">P1 · 04</span>Carattere</div>
     <h2 class="split"><span style="font-family:'Prompt',sans-serif;font-weight:600;letter-spacing:-.02em">Prompt</span></h2>
   </div>
   <div class="inner font-s" data-font="p2"></div>
 </section>
 
-<section class="slide shot" id="p2-stand-imm" data-hud="color" aria-label="Proposta 2, Stand in fiera">
+<section class="slide shot" id="p2-stand-imm" data-hud="color" aria-label="Proposta 1, Stand in fiera">
   <div class="ph" data-src="assets/mockup/p2-stand-imm.webp" role="img" aria-label="Stand in fiera"></div>
-  <div class="cap"><span class="eyebrow">Proposta 2 · Il marchio in uso</span><h2>Stand in fiera</h2><p>L'anello di luce richiama il cerchio del simbolo.</p></div>
+  <div class="cap"><span class="eyebrow">Proposta 1 · Il marchio in uso</span><h2>Stand in fiera</h2><p>L'anello di luce richiama il cerchio del simbolo.</p></div>
   <span class="idx">01 / 05</span>
 </section>
-<section class="slide shot" id="p2-2-camice" data-hud="color" aria-label="Proposta 2, Divisa clinica">
+<section class="slide shot" id="p2-2-camice" data-hud="color" aria-label="Proposta 1, Divisa clinica">
   <div class="ph" data-src="assets/mockup/p2-2-camice.webp" role="img" aria-label="Divisa clinica"></div>
-  <div class="cap"><span class="eyebrow">Proposta 2 · Il marchio in uso</span><h2>Divisa clinica</h2><p>Ricamo dorato: il simbolo entra nello studio.</p></div>
+  <div class="cap"><span class="eyebrow">Proposta 1 · Il marchio in uso</span><h2>Divisa clinica</h2><p>Ricamo dorato: il simbolo entra nello studio.</p></div>
   <span class="idx">02 / 05</span>
 </section>
-<section class="slide shot" id="p2-3-tablet" data-hud="color" aria-label="Proposta 2, Il gestionale">
+<section class="slide shot" id="p2-3-tablet" data-hud="color" aria-label="Proposta 1, Il gestionale">
   <div class="ph" data-src="assets/mockup/p2-3-tablet.webp" role="img" aria-label="Il gestionale"></div>
-  <div class="cap"><span class="eyebrow">Proposta 2 · Il marchio in uso</span><h2>Il gestionale</h2><p>Il marchio dentro l'interfaccia, ogni giorno in studio.</p></div>
+  <div class="cap"><span class="eyebrow">Proposta 1 · Il marchio in uso</span><h2>Il gestionale</h2><p>Il marchio dentro l'interfaccia, ogni giorno in studio.</p></div>
   <span class="idx">03 / 05</span>
 </section>
-<section class="slide shot" id="p2-5-biglietti" data-hud="color" aria-label="Proposta 2, Biglietti da visita">
+<section class="slide shot" id="p2-5-biglietti" data-hud="color" aria-label="Proposta 1, Biglietti da visita">
   <div class="ph" data-src="assets/mockup/p2-5-biglietti.webp" role="img" aria-label="Biglietti da visita"></div>
-  <div class="cap"><span class="eyebrow">Proposta 2 · Il marchio in uso</span><h2>Biglietti da visita</h2><p>Plastificatura soft touch, marchio in vernice lucida.</p></div>
+  <div class="cap"><span class="eyebrow">Proposta 1 · Il marchio in uso</span><h2>Biglietti da visita</h2><p>Plastificatura soft touch, marchio in vernice lucida.</p></div>
   <span class="idx">04 / 05</span>
 </section>
-<section class="slide shot" id="p2-laptop" data-hud="color" aria-label="Proposta 2, Il sito">
-  <div class="ph" data-src="assets/mockup/p2-laptop.webp" role="img" aria-label="Il sito"></div>
-  <div class="cap"><span class="eyebrow">Proposta 2 · Il marchio in uso</span><h2>Il sito</h2><p>La home page del nuovo sito.</p></div>
+<section class="slide shot" id="p2-laptop" data-hud="color" aria-label="Proposta 1, Il sito">
+  <div class="ph lapph" role="img" aria-label="Il sito: la home page scorre sullo schermo del laptop"><div class="stage" data-q='[[1547, 983], [3226, 991], [3457, 2131], [1722, 2303]]'><img class="bg" src="assets/mockup/p2-laptop.webp" alt=""><div class="scr"><img src="assets/mockup/home-p2.webp" alt=""></div><img class="notch" src="assets/mockup/p2-notch.webp" alt="" style="left:1543px;top:978px;width:1919px;height:1330px"></div></div>
+  <div class="cap"><span class="eyebrow">Proposta 1 · Il marchio in uso</span><h2>Il sito</h2><p>La home page: fasce blu notte, inviti all'azione in giallo.</p></div>
   <span class="idx">05 / 05</span>
+</section>
+
+
+<!-- ============ PROPOSTA 2 ============ -->
+<section class="slide navy" id="p1" data-hud="navy" aria-label="Proposta 2">
+  <div class="inner divider">
+    <div class="txt">
+      <div class="eyebrow">OrisLine · Proposte di marchio</div>
+      <h1 class="split">Proposta <em>2</em></h1>
+      <p class="lead">Simbologia, marchio, colori, carattere e il marchio in uso.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide alone" id="p1solo" aria-label="Proposta 2, il simbolo">
+  <div class="svgbox" id="p1Solo" role="img" aria-label="Simbolo della proposta 2"></div>
+</section>
+
+<section class="slide" id="p1sym" aria-label="Proposta 2, simbologia">
+  <div class="inner head">
+    <div class="eyebrow"><span class="n">P2 · 01</span>Simbologia</div>
+    <h2 class="split">Tre forme, un solo <em>segno</em></h2>
+  </div>
+  <div class="inner sym">
+    <div class="side">
+      <ol class="steps" id="p1Steps"></ol>
+      <div class="player"><button class="btn" type="button" id="p1Play" aria-pressed="true">Pausa</button></div>
+    </div>
+    <div class="board"><div class="svgbox" id="p1Stage"></div><div class="cap"><span id="p1Cap">Specchietto odontoiatrico</span><span>Proposta 2</span></div></div>
+  </div>
+</section>
+
+<section class="slide" id="p1logo" aria-label="Proposta 2, il marchio">
+  <div class="inner head">
+    <div class="eyebrow"><span class="n">P2 · 02</span>Il marchio</div>
+    <h2 class="split">Il marchio <em>intero</em></h2>
+  </div>
+  <div class="inner lock" data-lock="p1">
+    <div class="canvas"><div class="svgbox"></div></div>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Versione">
+        <button class="btn" data-v="colori" aria-pressed="true">Colori</button><button class="btn" data-v="negativo">Negativo</button><button class="btn" data-v="mono">Monocromo</button><button class="btn" data-v="prop">Proporzioni</button>
+      </div>
+      <span class="small" data-note>Spazio tra simbolo e nome: un terzo del simbolo.</span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="p1col" aria-label="Proposta 2, colori">
+  <div class="inner head">
+    <div class="eyebrow"><span class="n">P2 · 03</span>Colori</div>
+    <h2 class="split">Il blu guida, il giallo <em>accende</em></h2>
+  </div>
+  <div class="inner colors" data-colors="p1"></div>
+</section>
+
+<section class="slide" id="p1font" aria-label="Proposta 2, carattere">
+  <div class="inner head">
+    <div class="eyebrow"><span class="n">P2 · 04</span>Carattere</div>
+    <h2 class="split"><span style="font-family:'Prompt',sans-serif;font-weight:600;letter-spacing:-.02em">Prompt</span></h2>
+  </div>
+  <div class="inner font-s" data-font="p1"></div>
+</section>
+
+<section class="slide shot" id="p1-1-reception" data-hud="color" aria-label="Proposta 2, Reception della sede">
+  <div class="ph" data-src="assets/mockup/p1-1-reception.webp" role="img" aria-label="Reception della sede"></div>
+  <div class="cap"><span class="eyebrow">Proposta 2 · Il marchio in uso</span><h2>Reception della sede</h2><p>Il simbolo in acrilico, a parete.</p></div>
+  <span class="idx">01 / 06</span>
+</section>
+<section class="slide shot" id="p1-2-polo" data-hud="color" aria-label="Proposta 2, Polo del team">
+  <div class="ph" data-src="assets/mockup/p1-2-polo.webp" role="img" aria-label="Polo del team"></div>
+  <div class="cap"><span class="eyebrow">Proposta 2 · Il marchio in uso</span><h2>Polo del team</h2><p>Ricamo in negativo: cerchio bianco, linea gialla.</p></div>
+  <span class="idx">02 / 06</span>
+</section>
+<section class="slide shot" id="p1-3-tablet" data-hud="color" aria-label="Proposta 2, Il gestionale">
+  <div class="ph" data-src="assets/mockup/p1-3-tablet.webp" role="img" aria-label="Il gestionale"></div>
+  <div class="cap"><span class="eyebrow">Proposta 2 · Il marchio in uso</span><h2>Il gestionale</h2><p>Il marchio dentro l'interfaccia, ogni giorno in studio.</p></div>
+  <span class="idx">03 / 06</span>
+</section>
+<section class="slide shot" id="p1-stand-imm" data-hud="color" aria-label="Proposta 2, Stand in fiera">
+  <div class="ph" data-src="assets/mockup/p1-stand-imm.webp" role="img" aria-label="Stand in fiera"></div>
+  <div class="cap"><span class="eyebrow">Proposta 2 · Il marchio in uso</span><h2>Stand in fiera</h2><p>Uno spazio immersivo: il marchio al centro della parete luminosa.</p></div>
+  <span class="idx">04 / 06</span>
+</section>
+<section class="slide shot" id="p1-biglietti" data-hud="color" aria-label="Proposta 2, Biglietti da visita">
+  <div class="ph" data-src="assets/mockup/p1-biglietti.webp" role="img" aria-label="Biglietti da visita"></div>
+  <div class="cap"><span class="eyebrow">Proposta 2 · Il marchio in uso</span><h2>Biglietti da visita</h2><p>Plastificatura soft touch, marchio in vernice lucida.</p></div>
+  <span class="idx">05 / 06</span>
+</section>
+<section class="slide shot" id="p1-laptop" data-hud="color" aria-label="Proposta 2, Il sito">
+  <div class="ph lapph" role="img" aria-label="Il sito: la home page scorre sullo schermo del laptop"><div class="stage" data-q='[[2914, 951], [4598, 942], [4504, 2195], [2809, 2051]]'><img class="bg" src="assets/mockup/p1-laptop.webp" alt=""><div class="scr"><img src="assets/mockup/home-p1.webp" alt=""></div><img class="notch" src="assets/mockup/p1-notch.webp" alt="" style="left:2805px;top:937px;width:1798px;height:1263px"></div></div>
+  <div class="cap"><span class="eyebrow">Proposta 2 · Il marchio in uso</span><h2>Il sito</h2><p>La home page: fasce blu notte, inviti all'azione in giallo.</p></div>
+  <span class="idx">06 / 06</span>
 </section>
 
 
@@ -536,10 +543,10 @@ p{margin:0}
     <h2 class="split">Due strade, la stessa <em>visione</em></h2>
   </div>
   <div class="inner versus">
-    <div class="cell"><span class="cap">Proposta 1</span><div class="svgbox" data-vs="p1"></div>
-      <ul><li><b>Specchietto</b><span>il settore</span></li><li><b>Lettera O</b><span>apertura e visione</span></li><li><b>Linea</b><span>focus sul cliente</span></li></ul></div>
-    <div class="cell"><span class="cap">Proposta 2</span><div class="svgbox" data-vs="p2"></div>
+    <div class="cell"><span class="cap">Proposta 1</span><div class="svgbox" data-vs="p2"></div>
       <ul><li><b>Scaler Langer</b><span>il settore</span></li><li><b>Lettera O</b><span>apertura e visione</span></li><li><b>Linea</b><span>direzione di crescita</span></li></ul></div>
+    <div class="cell"><span class="cap">Proposta 2</span><div class="svgbox" data-vs="p1"></div>
+      <ul><li><b>Specchietto</b><span>il settore</span></li><li><b>Lettera O</b><span>apertura e visione</span></li><li><b>Linea</b><span>focus sul cliente</span></li></ul></div>
   </div>
 </section>
 
@@ -846,7 +853,7 @@ function lockSlide(v){
 /* ---------- Colori ---------- */
 const PAL={
   p1:[['Blu OrisLine','#2F6BFF','47 · 107 · 255','Colore principale, il simbolo',true,62],['Giallo','#F2BD44','242 · 189 · 68','Accento: la linea, i dettagli',true,10],['Blu notte','#051D33','5 · 29 · 51','Nome, testi, fondi scuri',false,28]],
-  p2:[['Giallo','#F6CD55','246 · 205 · 85','Il simbolo, l\'accento che si riconosce',true,14],['Blu notte','#051D33','5 · 29 · 51','Nome, testi, fondi del marchio',false,56],['Blu OrisLine','#2F6BFF','47 · 107 · 255','Interfacce, link, grafici',true,30]]
+  p2:[['Giallo','#F6CD55','246 · 205 · 85','Il simbolo, l\'accento che si riconosce',true,14],['Blu notte','#051D33','5 · 29 · 51','Nome, testi, fondi del marchio',false,30],['Blu OrisLine','#2F6BFF','47 · 107 · 255','Interfacce, link, grafici',true,56]]
 };
 function colorSlide(v){
   const root=document.querySelector(`[data-colors="${v}"]`);
@@ -895,6 +902,23 @@ function site(sl){let tw=null;return {enter(){const img=sl.querySelector('.vp im
     tw.fromTo(img,{y:0},{y:-d,duration:d/90,ease:'sine.inOut'}).to(img,{y:0,duration:2.2,ease:'power2.inOut'},'+=1.2');};
   img.complete?go():img.onload=go;return tl;},leave(){tw&&tw.kill();}};}
 
+
+/* ---------- Laptop: la home scorre sullo schermo vero ---------- */
+function homog(q,w,h){const [[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q;
+  const dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,den=dx1*dy2-dx2*dy1;
+  const g=(dx3*dy2-dx2*dy3)/den,k=(dx1*dy3-dx3*dy1)/den;
+  const a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;
+  return `matrix3d(${a/w},${d/w},0,${g/w},${b/h},${e/h},0,${k/h},0,0,1,0,${x0},${y0},0,1)`;}
+function fitStages(){document.querySelectorAll('.lapph .stage').forEach(st=>{const W=5504,H=3072,vw=innerWidth,vh=innerHeight,s=Math.max(vw/W,vh/H);
+  st.style.transform=`translate(${(vw-W*s)/2}px,${(vh-H*s)/2}px) scale(${s})`;
+  st.querySelector('.scr').style.transform=homog(JSON.parse(st.dataset.q),1440,900);});}
+fitStages();addEventListener('resize',fitStages);
+function lap(sl){let tw=null;const base=shot(sl);return {enter(){const tl=base.enter();const img=sl.querySelector('.scr img');
+  const go=()=>{const d=img.offsetHeight-900;if(d<=0||RM)return;gsap.set(img,{y:0});
+    tw=gsap.timeline({repeat:-1,repeatDelay:.8,delay:1.4});
+    tw.to(img,{y:-d,duration:d/150,ease:'sine.inOut'}).to(img,{y:0,duration:2.4,ease:'power2.inOut'},'+=1.6');};
+  img.complete&&img.naturalWidth?go():img.onload=go;return tl;},leave(){tw&&tw.kill();tw=null;}};}
+
 /* ---------- Confronto ---------- */
 const vs={enter(){const tl=gsap.timeline();document.querySelectorAll('[data-vs]').forEach((b,i)=>{const L=Lockup(b,b.dataset.vs,'colori',10);revealLockup(L,tl,.3+i*.35);});return tl;}};
 
@@ -902,7 +926,7 @@ const vs={enter(){const tl=gsap.timeline();document.querySelectorAll('[data-vs]'
 const slides=[...document.querySelectorAll('.slide')];
 const hooks={oggi:og,metodo:me,parole:kw,p1:divi('p1'),p2:divi('p2'),p1solo:solo('p1'),p2solo:solo('p2'),p1sym:symbology('p1'),p2sym:symbology('p2'),
   p1logo:lockSlide('p1'),p2logo:lockSlide('p2'),p1col:colorSlide('p1'),p2col:colorSlide('p2'),p1font:fontSlide('p1'),p2font:fontSlide('p2'),confronto:vs};
-slides.filter(s=>s.classList.contains('shot')).forEach(s=>hooks[s.id]=shot(s));
+slides.filter(s=>s.classList.contains('shot')).forEach(s=>hooks[s.id]=s.querySelector('.lapph')?lap(s):shot(s));
 slides.filter(s=>s.classList.contains('site')).forEach(s=>hooks[s.id]=site(s));
 const progress=document.getElementById('progress');
 slides.forEach((sl,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Vai alla diapositiva '+(i+1));b.onclick=()=>go(i);progress.appendChild(b);});
@@ -956,7 +980,7 @@ addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].client
 addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
   if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))go(current+(dx<0?1:-1));tx=null;},{passive:true});
 // precarica le foto
-document.querySelectorAll('.shot .ph').forEach(p=>{const u=p.dataset.src;p.style.backgroundImage=`url(${u})`;});
+document.querySelectorAll('.shot .ph[data-src]').forEach(p=>{const u=p.dataset.src;p.style.backgroundImage=`url(${u})`;});
 function start(){const fromHash=slides.findIndex(s=>'#'+s.id===location.hash);go(fromHash>=0?fromHash:0,true);}
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
 })();

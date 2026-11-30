@@ -854,7 +854,7 @@ function lockSlide(v){
 /* ---------- Colori ---------- */
 const PAL={
   p1:[['Blu OrisLine','#2F6BFF','47 · 107 · 255','Colore principale, il simbolo',true,62],['Giallo','#F2BD44','242 · 189 · 68','Accento: la linea, i dettagli',true,10],['Blu notte','#051D33','5 · 29 · 51','Nome, testi, fondi scuri',false,28]],
-  p2:[['Giallo','#F6CD55','246 · 205 · 85','Il simbolo, l\'accento che si riconosce',true,14],['Blu notte','#051D33','5 · 29 · 51','Nome, testi, fondi del marchio',false,30],['Blu OrisLine','#2F6BFF','47 · 107 · 255','Interfacce, link, grafici',true,56]]
+  p2:[['Giallo','#F6CD55','246 · 205 · 85','Il simbolo, l\'accento che si riconosce',true,10],['Blu notte','#051D33','5 · 29 · 51','Nome, testi, fondi del marchio',false,62],['Blu OrisLine','#2F6BFF','47 · 107 · 255','Interfacce, link, grafici',true,28]]
 };
 /* le tre applicazioni prendono larghezza in proporzione al peso di blu notte e blu OrisLine */
 function apCols(pal){const w=n=>(pal.find(p=>p[0]===n)||[])[5]||30;return `minmax(0,1fr) minmax(0,${w('Blu notte')/30}fr) minmax(0,${w('Blu OrisLine')/30}fr)`;}

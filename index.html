@@ -862,7 +862,7 @@ function colorSlide(v){
   const root=document.querySelector(`[data-colors="${v}"]`);
   const pal=PAL[v];
   root.innerHTML=`<div class="ratio"><div class="row">${pal.map(p=>`<i style="background:${p[1]};width:${p[5]}%"><em style="color:${p[1]===NAVY||p[1]===BLU?'#fff':NAVY}">${p[5]}%</em></i>`).join('')}</div>
-    <div class="apps" style="grid-template-columns:${apCols(pal)}"><div style="background:#fff"><div class="svgbox" data-a="colori"></div></div><div style="background:${NAVY}"><div class="svgbox" data-a="negativo"></div></div><div style="background:${BLU}"><div class="svgbox" data-a="blu"></div></div></div></div>
+    <div class="apps"><div style="background:#fff"><div class="svgbox" data-a="colori"></div></div><div style="background:${NAVY}"><div class="svgbox" data-a="negativo"></div></div><div style="background:${BLU}"><div class="svgbox" data-a="blu"></div></div></div></div>
     <div class="sw-list">${pal.map(p=>`<div class="sw-row"><i style="background:${p[1]}"></i><span><b>${p[0]}${p[4]?'<span class="pin">punto fermo</span>':''}</b><span class="sub">${p[3]}</span></span><code>${p[1]}<br><span class="sub">RGB ${p[2]}</span></code></div>`).join('')}
     <p class="small" style="padding-top:1rem">Punti fermi per entrambe le proposte: il giallo come accento, chiesto dal team, e il blu.</p></div>`;
   return {enter(){
